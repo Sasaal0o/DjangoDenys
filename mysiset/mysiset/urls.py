@@ -16,7 +16,16 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-
+from myapp.views import main
+from myapp.views import pozdrav, article_main , article_uniq
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path ('',main),
+    path ('pozdrav/',pozdrav),
+    path('article/<int:article_id>/',article_id),
+    path('article/<int:article_id>/<slug:name',article),
+    path('article/',article_main),
+    path('article/5',article_uniq),
+    path('article/<int:article_id>/',article),
+    path('article/<int:article_id>/<slug:name>',article),
 ]
